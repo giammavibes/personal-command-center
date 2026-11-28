@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Command Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --accent: #a78bfa;
+    --panel: #15151f;
+    --border: #292938;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #09090f;
+    color: #f5f5f7;
+}
+
+header {
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.hero {
+    padding: 35px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #211638, #11111b);
+    border: 1px solid #392950;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+#clock {
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 200;
+    letter-spacing: 3px;
+}
+
+#date {
+    color: #b4a9cc;
+    text-transform: capitalize;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 17px;
+    color: var(--accent);
+}
+
+.card p {
+    color: #a0a0b0;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #0c0c14;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    font: inherit;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+button {
+    border: 0;
+    padding: 12px 16px;
+    background: #7c3aed;
+    color: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    background: #9254ef;
+}
+
+.task-input {
+    display: flex;
+    gap: 8px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.task span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task input {
+    width: 17px;
+    accent-color: #8b5cf6;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    opacity: .4;
+}
+
+.delete {
+    background: transparent;
+    color: #f87171;
+    padding: 5px;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.links a {
+    padding: 18px 10px;
+    background: #1e1e2b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    transition: .2s;
+}
+
+.links a:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.project {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project small {
+    color: #a0a0b0;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #656575;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">COMMAND CENTER</div>
+    <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div id="date"></div>
+        <div id="clock"></div>
+        <h1 id="greeting">Benvenuto, Giamma.</h1>
+        <p>La tua centrale operativa digitale.</p>
+    </section>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>📋 TASK MANAGER</h2>
+            <p>Organizza le tue attività.</p>
+            <div class="task-input">
+                <input id="taskInput" placeholder="Nuova attività">
+                <button onclick="addTask()">+</button>
+            </div>
+            <div id="taskList"></div>
+        </section>
+
+        <section class="card">
+            <h2>📝 NOTE RAPIDE</h2>
+            <p>Appunti, idee e promemoria.</p>
+            <textarea id="notes" placeholder="Scrivi qui..."></textarea>
+            <p>Salvataggio automatico locale.</p>
+        </section>
+
+        <section class="card">
+            <h2>⚡ QUICK ACCESS</h2>
+            <div class="links">
+                <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>
+                <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://discord.com/app" target="_blank" rel="noopener">Discord</a>
+                <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a>
+                <a href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a>
+                <a href="https://www.icloud.com/calendar/" target="_blank" rel="noopener">Calendario</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎯 PROJECT CENTER</h2>
+            <div class="project">
+                <strong>Personal Command Center</strong>
+                <br><small>In sviluppo</small>
+            </div>
+            <div class="project">
+                <strong>Leonida Italia</strong>
+                <br><small>Gaming & Community</small>
+            </div>
+            <div class="project">
+                <strong>Astronave</strong>
+                <br><small>Gaming & Tecnologia</small>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📅 AGENDA</h2>
+            <p>Consulta i tuoi impegni e appuntamenti.</p>
+            <button onclick="window.open('https://www.icloud.com/calendar/', '_blank', 'noopener')">
+                Apri calendario
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>📡 SYSTEM STATUS</h2>
+            <p>Personal Command Center</p>
+            <p style="color:#4ade80">● Operativo</p>
+            <p>Versione 1.0</p>
+            <p>Hosting: GitHub Pages</p>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    PERSONAL COMMAND CENTER • V1.0
+</footer>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById('clock').textContent =
+        now.toLocaleTimeString('it-IT');
+
+    document.getElementById('date').textContent =
+        now.toLocaleDateString('it-IT', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+    const hour = now.getHours();
+
+    let greeting = hour < 12 ? 'Buongiorno' :
+                   hour < 18 ? 'Buon pomeriggio' :
+                   'Buonasera';
+
+    document.getElementById('greeting').textContent =
+        greeting + ', Giamma.';
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+let tasks = JSON.parse(localStorage.getItem('pcc_tasks') || '[]');
+
+function saveTasks() {
+    localStorage.setItem('pcc_tasks', JSON.stringify(tasks));
+    renderTasks();
+}
+
+function addTask() {
+    const input = document.getElementById('taskInput');
+    const value = input.value.trim();
+
+    if (!value) return;
+
+    tasks.push({ text: value, done: false });
+    input.value = '';
+    saveTasks();
+}
+
+function renderTasks() {
+    const list = document.getElementById('taskList');
+    list.replaceChildren();
+
+    tasks.forEach((task, index) => {
+        const row = document.createElement('div');
+        row.className = 'task' + (task.done ? ' done' : '');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.done;
+
+        checkbox.onchange = () => {
+            tasks[index].done = checkbox.checked;
+            saveTasks();
+        };
+
+        const text = document.createElement('span');
+        text.textContent = task.text;
+
+        const remove = document.createElement('button');
+        remove.textContent = '✕';
+        remove.className = 'delete';
+
+        remove.onclick = () => {
+            tasks.splice(index, 1);
+            saveTasks();
+        };
+
+        row.append(checkbox, text, remove);
+        list.appendChild(row);
+    });
+}
+
+document.getElementById('taskInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
+});
+
+renderTasks();
+
+const notes = document.getElementById('notes');
+notes.value = localStorage.getItem('pcc_notes') || '';
+
+notes.addEventListener('input', () => {
+    localStorage.setItem('pcc_notes', notes.value);
+});
+</script>
+
+</body>
+</html>
